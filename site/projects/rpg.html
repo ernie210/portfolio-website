@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10151c">
-  <meta name="description" content="An object-oriented role-playing game built with C# and MonoGame, developed with a five-person Agile team.">
-  <title>2D RPG | Ernesto Gutierrez</title>
+  <meta name="description" content="Combat, rebindable input, and menu screens for Reconstruction, a C# and MonoGame 2D RPG prototype developed with a five-person team.">
+  <title>Reconstruction — 2D RPG | Ernesto Gutierrez</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/projects.css">
@@ -34,16 +34,23 @@
     <article class="container page-content">
       <a class="breadcrumb" href="../work.html"><span aria-hidden="true">←</span> Selected work</a>
       <div class="project-intro">
-        <div><span class="eyebrow">Team project · Game development</span><h1>2D RPG</h1><p>An object-oriented role-playing game built with C# and MonoGame, developed with a five-person Agile team.</p></div>
+        <div><span class="eyebrow">Team project · Game development</span><h1>Reconstruction</h1><p>A 2D RPG prototype built with C# and MonoGame. My focus: melee combat, rebindable input, and the screens connecting menus, settings, and gameplay.</p></div>
         <dl class="project-meta"><div><dt>Setting</dt><dd>Five-person project team</dd></div><div><dt>When</dt><dd>Course project</dd></div><div><dt>Technologies</dt><dd>C# · MonoGame · Git</dd></div></dl>
       </div>
-      <div class="project-feature game-cover rpg-feature"><div class="game-cover-content"><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M32 22h36c9 0 14 8 17 21l3 15c2 11-9 15-16 7L61 54H39L28 65c-7 8-18 4-16-7l3-15c3-13 8-21 17-21Z"/><path d="M32 33v18M23 42h18"/><circle cx="67" cy="36" r="2"/><circle cx="76" cy="45" r="2"/><path d="M43 22v-6h14v6"/></svg><span>Built with C# & MonoGame</span></div></div>
+      <figure class="project-feature game-cover rpg-feature"><img src="../assets/projects/rpg/title-logo.webp" alt="Reconstruction game title logo with radiation symbols." width="1472" height="280" fetchpriority="high"></figure>
       <div class="project-copy">
-        <section><h2>The project</h2><p>This project brought together independently developed gameplay components into a shared game. My work focused on an object-oriented architecture supporting combat, collisions, user interfaces, and entity interactions, alongside collaborative integration and debugging.</p></section>
-        <section><h2>My contribution</h2><ul><li>Designed architecture for gameplay systems and entity interactions.</li><li>Worked with combat, collision detection, and user interface components.</li><li>Used Git branches, pull requests, and iterative testing to integrate team contributions.</li></ul></section>
+        <section><h2>The project</h2><p>Developed with a five-person Agile team, Reconstruction combines real-time melee combat, procedural exploration, coin collection, and conversations with villagers in a pixel-art world. The playable prototype brings these systems together through a shared screen-based game loop.</p></section>
+        <section><h2>My contribution</h2><ul><li>Developed melee attack timing, directional hit detection, and combat visuals.</li><li>Built action-based input and the settings interface for changing controls.</li><li>Worked on the main menu, gameplay, settings, and exit-confirmation screens.</li><li>Integrated team contributions through Git branches, pull requests, and iterative testing.</li></ul></section>
       </div>
-      <section class="future-media-note" data-media-pending><h2>See it in action</h2><p>A gameplay recording is coming soon. This page will showcase exploration, combat, and the game’s interface once the demo is available.</p></section>
-      <section class="gallery-section" hidden><h2>Inside the project</h2><div class="media-grid" data-project-gallery="rpg"></div></section>
+      <section class="system-section" aria-labelledby="systems-heading">
+        <h2 id="systems-heading">Combat, controls & screen flow</h2>
+        <div class="system-grid">
+          <section><h3>Melee combat</h3><p>I separated attack configuration, hit resolution, and rendering so each part could evolve independently. Attacks move through windup, active, and recovery phases, with a directional hitbox emitted once per attack.</p><p>The resolver checks target hurtboxes and filters by team before applying damage and knockback. Weapon swings and swoosh effects are drawn separately from the damage calculation.</p></section>
+          <section><h3>Input & UI</h3><p>I used named actions to let gameplay read movement, attack, and interaction without depending on a fixed key. The input layer distinguishes held controls from new presses and supports keyboard and mouse bindings.</p><p>The settings screen captures a replacement binding after existing inputs are released, preventing the opening click from being captured. Escape cancels the change, and bindings persist in JSON between sessions.</p></section>
+          <section><h3>Menus & game screens</h3><p>I worked on a shared screen interface for loading content, updating, and drawing. Menu actions raise events that the main game uses to switch between the main menu, gameplay, settings, and exit confirmation.</p><p>Each screen owns its interface: menu buttons, the settings list, or the gameplay health bar and dialogue. This keeps screen-specific behavior together while the main game coordinates transitions.</p></section>
+        </div>
+      </section>
+      <section class="gallery-section" hidden><h2>Menus, gameplay & UI</h2><div class="media-grid" data-project-gallery="rpg"></div></section>
       <noscript><p>Enable JavaScript to browse the project gallery. The project summary and available resource links above remain available.</p></noscript>
       <div class="project-next"><a href="../work.html">← All projects</a><a href="lattice-inspection.html">Next: Lattice defect detection →</a></div>
     </article>
