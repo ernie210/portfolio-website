@@ -633,6 +633,17 @@ h3 {
   align-items:start;
 }
 
+.profile-portrait {
+  width:100%;
+  height:auto;
+  aspect-ratio:4/4.5;
+  object-fit:cover;
+  object-position:50% 15%;
+  border:1px solid #85b9e550;
+  border-radius:var(--radius);
+  box-shadow:0 15px 45px #0003;
+}
+
 .portrait-placeholder {
   aspect-ratio:4/4.5;
   display:flex;
@@ -1037,6 +1048,10 @@ img {
   .portrait-placeholder {
     aspect-ratio:4/3;
     max-width:400px;
+  }
+  .profile-portrait {
+    max-width:400px;
+    aspect-ratio:4/4.5;
   }
   .about-copy p {
     font-size:.94rem;

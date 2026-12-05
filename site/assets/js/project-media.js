@@ -23,8 +23,10 @@ window.portfolioMedia = {
     { type: 'image', src: 'assets/projects/llnl/workspace.webp', alt: 'A laptop displaying Python inspection code beside the interactive lattice visualization.', caption: 'The development workspace and interactive 3D inspection view.' },
   ],
   'cv-path': [
+    { type: 'video', src: 'assets/projects/cv-path/jetracer-demo-1.mp4', poster: 'assets/projects/cv-path/jetracer-demo-1.webp', caption: 'JetRacer demonstration: a close-up view of the robot navigating the marked course.' },
+    { type: 'video', src: 'assets/projects/cv-path/jetracer-demo-2.mp4', poster: 'assets/projects/cv-path/jetracer-demo-2.webp', caption: 'JetRacer demonstration: a wider view of the course and the robot in motion.' },
     { type: 'image', src: 'assets/projects/cv-path/presentation.webp', alt: 'Student researchers beside a Smart Robotics poster with a small autonomous robot.', caption: 'Presenting our computer vision and autonomous robotics research.' },
-    // Add robot photos and video entries here when they are available.
+    // Add more robot photos or video entries here as they become available.
   ],
   sure: [
     { type: 'image', src: 'assets/projects/sure/poster-overview.webp', alt: 'GPU Parallelization research poster showing objectives, methodology, and benchmark charts.', caption: 'Team overview poster: GPU parallelization and performance evaluation.' },

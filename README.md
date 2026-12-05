@@ -111,11 +111,11 @@ Use short lowercase filenames with hyphens. The gallery opens images in a
 keyboard-accessible dialog and shows video players only for configured entries.
 Empty galleries are hidden. There are no references to nonexistent media files.
 
-## Add your portrait / update your résumé
+## Update your portrait / résumé
 
-- Add a portrait to `site/assets/images/profile/portrait.webp`. Replace the
-  `.portrait-placeholder` element in `site/about.html` with an image using a
-  meaningful alt attribute. Apply the same class or your own portrait styling.
+- Your portrait is installed at `site/assets/images/profile/portrait.webp` and
+  displayed using `.profile-portrait` in `site/about.html`. Replace that image
+  to update it. The original `Portraits_08.jpg` stays in ignored `originals/profile/`.
 - Replace `site/assets/documents/resume.pdf` to update every résumé link.
 - Contact links currently use the email, GitHub, and LinkedIn from the supplied
   résumé. The public site does not display your phone number.
@@ -128,8 +128,14 @@ Empty galleries are hidden. There are no references to nonexistent media files.
   `data/missing_struts/scan_outputs/210127_Brian_Tran_strut_lattices_0point5dash1_1_Slices/crosshair/lattice_panel_verified.png`.
   Team: Charles Gannon, Shir-Ling Sally Jin, Ernesto Gutierrez. The original
   poster retains its institutional credits and DOE acknowledgment.
-- CV Path: the supplied research presentation photograph. This is a photograph
-  of a poster presentation, not a separately downloadable digital poster.
+- CV Path: the supplied research presentation photograph and two JetRacer course
+  demonstration videos (`20250626_144003.mp4` and `20250626_151233.mp4`).
+  The photograph shows a poster presentation, not a separately downloadable
+  digital poster. The full video clips have no audio tracks and are optimized to H.264,
+  30 fps, and a maximum 1280-pixel dimension with fast-start MP4 metadata.
+  Website video copies total approximately 4.3 MB; the 305 MB original clips
+  remain in ignored `originals/cv-path/` and are not uploaded.
+- Profile: user-supplied `Portraits_08.jpg`, resized to a 960 × 1440 WebP.
 - SURE: supplied `1.png` team overview and `3.png` sparsity poster. Chart preview
   is extracted from the overview without redrawing or changing the data.
 - The generated mockup's imaginary robot/game/lattice artwork is not presented
@@ -140,7 +146,7 @@ Empty galleries are hidden. There are no references to nonexistent media files.
 
 The SURE overview poster gives July 8–August 1, 2024; the résumé gives July 2024.
 The website currently says “Summer 2024” until the exact personal participation
-dates are confirmed. The About portrait and RPG gameplay are intentionally pending.
+dates are confirmed. RPG gameplay is still pending.
 
 ## Checks
 
@@ -154,3 +160,12 @@ widths and test the menu, image dialogs, résumé links, and videos.
 
 `tools/prepare_media.py` is an optional Pillow-based script to recreate the
 optimized assets from `originals/`; it is not required to run or deploy the site.
+
+To recreate the compressed JetRacer clips, install FFmpeg locally and run:
+
+```powershell
+python tools/prepare_videos.py --ffmpeg "C:\path\to\ffmpeg.exe"
+```
+
+This creates the MP4 files and poster frames from the original clips in
+`originals/cv-path/`. It is an optional maintenance step, not a deployment step.

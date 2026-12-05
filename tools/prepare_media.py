@@ -35,3 +35,13 @@ web_image("sure/3.png", "sure/poster-sparsity.webp", 2400)
 web_image("sure/1.png", "sure/benchmark.webp", 1600, crop=(3020, 900, 4550, 1990))
 copyfile(ORIGINALS / "llnl/Agentic Atoms DSC Poster.pdf", DEST / "llnl/poster.pdf")
 print("Prepared project images and LLNL poster in site/assets/projects/.")
+
+portrait_source = ORIGINALS / "profile/Portraits_08.jpg"
+if portrait_source.exists():
+    with Image.open(portrait_source) as image:
+        portrait = ImageOps.exif_transpose(image).convert("RGB")
+        portrait.thumbnail((960, 1440))
+        portrait_path = ROOT / "site/assets/images/profile/portrait.webp"
+        portrait_path.parent.mkdir(parents=True, exist_ok=True)
+        portrait.save(portrait_path, "WEBP", quality=86, method=6)
+    print("Prepared profile portrait.")
