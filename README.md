@@ -19,7 +19,28 @@ the `~egutierrez2/` subdirectory without URL rewrites. Before replacing anything
 on the school server, back up the existing `public_html` files. Uploading is a
 separate step; this local project does not connect to or modify the CSUB account.
 
-## Preview
+## Publish updates from Windows
+
+From the project folder in your laptop's PowerShell, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\publish.ps1
+```
+
+This uploads only the contents of `site/`, then restores web-readable file and
+folder permissions. You may be prompted for your Odin password twice: once for
+the transfer and once for the permission step. Recursive SCP uploads can reset
+folder permissions, so run both steps on every upload. This script does not
+delete unrelated files or school assignment folders.
+
+If the files are already uploaded and the site shows 403 errors, repair the
+permissions without uploading again:
+
+```powershell
+ssh egutierrez2@odin.cs.csub.edu 'chmod 755 ~/public_html; find ~/public_html/assets ~/public_html/projects -type d -exec chmod 755 {} +; find ~/public_html/assets ~/public_html/projects -type f -exec chmod 644 {} +'
+```
+
+## Preview locally
 
 With Node.js installed, open a terminal in this project folder and run:
 
@@ -65,31 +86,29 @@ rules live in `styles.css`. Update the navigation/footer in all nine HTML pages
 when changing those shared links; they are deliberately native HTML links and
 remain available without JavaScript.
 
-## Add RPG gameplay later
+## Reconstruction and lattice media
 
-1. Save an H.264 MP4 as `site/assets/projects/rpg/gameplay.mp4`.
-2. Optionally add a cover image as `site/assets/projects/rpg/gameplay-cover.webp`.
-3. Add this object to the `rpg` array in `site/assets/js/project-media.js`:
+The Reconstruction card uses the supplied title logo. Its project gallery includes
+three gameplay recordings and six screenshots covering menus, keybinding settings,
+the game screen, combat, exploration, interaction prompts, and villager dialogue.
+The project page focuses on combat, input/UI, and screen flow using the supplied
+Combat, InputAndUI, and GameContexts documentation. Menu and gameplay PNGs are
+copied from reconstruction/docs/screenshots; Load World is labeled as unfinished.
+The LLNL gallery
+opens with the TIFF lattice scan and defect-detection recording.
 
-```js
-{
-  type: 'video',
-  src: 'assets/projects/rpg/gameplay.mp4',
-  poster: 'assets/projects/rpg/gameplay-cover.webp',
-  caption: 'Exploration, combat, and interface gameplay.'
-}
+Web copies use H.264 video, original AAC audio, and fast-start MP4 metadata.
+Videos play on demand with controls. Logo margins are cropped for readability;
+screenshots are lossless WebP. Original copies stay in ignored originals/ folders.
+
+To recreate these assets with an existing FFmpeg installation:
+
+```powershell
+node tools/prepare_project_media.mjs 'C:/path/to/ffmpeg.exe'
 ```
 
-Omit `poster` if you have no cover image. Videos display controls, do not autoplay,
-and load metadata rather than downloading the entire video immediately. If the
-recording includes speech, supply a WebVTT captions file using the `tracks`
-example in `project-media.js`.
-
-The “See it in action” coming-soon note automatically hides when a video entry
-is configured. Replace the RPG cover and its “Gameplay preview coming soon”
-label in `site/work.html` with a real gameplay screenshot when one is available.
-The page does not need a public repository. Leave an unavailable link out rather
-than adding `#`.
+The script reuses saved originals, or imports from the supplied local paths if
+an original is missing. Edit project-media.js to change gallery captions or order.
 
 ## Add CV Path images and videos
 
@@ -146,7 +165,7 @@ Empty galleries are hidden. There are no references to nonexistent media files.
 
 The SURE overview poster gives July 8–August 1, 2024; the résumé gives July 2024.
 The website currently says “Summer 2024” until the exact personal participation
-dates are confirmed. RPG gameplay is still pending.
+dates are confirmed. Reconstruction gameplay and screenshots are included.
 
 ## Checks
 
