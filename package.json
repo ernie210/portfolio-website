@@ -1,0 +1,12 @@
+{
+  "name": "ernesto-gutierrez-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio for Ernesto Gutierrez. Upload site/ contents to CSUB public_html.",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,4 @@
+originals/
+.preview/
+__pycache__/
+*.log
